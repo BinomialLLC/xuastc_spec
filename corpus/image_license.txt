@@ -1,0 +1,71 @@
+XUASTC LDR Conformance Corpus — Image Licenses & Attribution
+=============================================================
+
+1. Kodak Photo CD Photo Sampler Images (Cases 01–28 and 34–43)
+--------------------------------------------------------------
+Corpus cases 01 through 28 and 34 through 43 (`.ktx2` inputs, `.astc` reference
+outputs, and `.png` reference renders in `corpus/`) are encoded from images of
+Eastman Kodak Company's Photo CD Photo Sampler disc (`kodim01` through
+`kodim24`).
+
+These sample assets are NOT copyrighted or owned by Binomial LLC and are
+distributed independently of the Apache License, Version 2.0.
+
+Original Kodak Photo CD Photo Sampler Terms (RIGHTS.USE)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Reference: https://www.math.purdue.edu/~lucier/PHOTO_CD/RIGHTS/RIGHTS.USE
+
+  "Authorized holders of the Photo CD sampler disc may use, manipulate, store,
+  transmit, reproduce and display the recorded images for any purpose
+  associated with electronic imaging. Unless otherwise agreed, a picture credit
+  identifying the photographer must accompany each reproduction of an image,
+  but no picture credits may be used for images altered or manipulated other
+  than by cropping, enlarging, 'dodging and burning' or changing overall color
+  balance."
+
+Photographer Credits (Unmodified, Cropped, or Resized RGB Cases Only)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The following photographer credits apply to unmodified, cropped, or resized RGB
+reproductions in cases 01–22, 26–28, and 34–43:
+
+  kodim01 (Stone building — cases 01, 27, 40): Don Cochran
+  kodim02 (Red door — cases 02, 41): Don Cochran
+  kodim03 (Hats — case 03): Don Cochran
+  kodim04 (Portrait of girl in red — cases 04, 43): Bob Clemens
+  kodim05 (Motocross bikes — cases 05, 28): Steve Kelly
+  kodim06 (Sailboat at anchor — case 06): Don Cochran
+  kodim07 (Shuttered windows — case 07): Don Cochran
+  kodim08 (Market place — cases 08, 09): Alfons Rudolph
+  kodim09 (Sailboats under spinnakers — case 10): John Menihan
+  kodim10 (Off-shore sailboat race — case 11): John Menihan
+  kodim11 (Sailboat at pier — case 12): Don Cochran
+  kodim12 (Couple on beach — cases 13, 34): Don Cochran
+  kodim13 (Mountain stream — cases 14, 34): Norm Kerr
+  kodim14 (White water rafters — cases 15, 16, 34): Norm Kerr
+  kodim15 (Girl with painted face — case 35): Steve Kelly
+  kodim16 (Tropical Key — cases 17, 35): Don Cochran
+  kodim17 (Monument — cases 18, 35): Stephen Wolf
+  kodim18 (Model in black dress — cases 19, 35, 42): Alan Fink
+  kodim19 (Lighthouse in Maine — case 35): Alan Fink
+  kodim20 (P51 Mustang — cases 20, 35): Alan Fink
+  kodim21 (Portland Head Light — cases 21, 22, 36): Alan Fink
+  kodim22 (Barn and pond, KINSA Photo Contest — case 37): Cindy Branham
+  kodim23 (Two macaws — case 38): Steve Kelly
+  kodim24 (Mountain chalet — cases 26, 39): Alfons Rudolph
+
+Substantially Altered / Composited RGBA Cases (Cases 23, 24, and 25)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cases 23 (`kodim03` RGB + `kodim07` luminance alpha), 24 (`kodim23` RGB +
+`kodim19` stretched-luminance alpha), and 25 (`kodim15` RGB + `kodim22`
+luminance alpha) are composited RGBA derivatives. Per Eastman Kodak Company's
+Photo CD Photo Sampler RIGHTS.USE terms above, NO photographer picture credits
+are used on these composited derivatives. The underlying Kodak imagery remains
+subject to Eastman Kodak Company's Photo CD Photo Sampler terms.
+
+2. Programmatically Generated / Synthetic Corpus Assets (Apache-2.0)
+--------------------------------------------------------------------
+Cases 29 through 33 (`*_synth_*`), cases 44 through 64 (coverage-gap vectors),
+`corpus/invalid/inv_01` through `inv_40`, `corpus/astc_unit/`,
+`corpus/synthetic_stress/`, and `corpus/extended_stress/` are programmatically
+generated test vectors with zero external assets, Copyright (c) 2016-2026
+Binomial LLC, licensed under the Apache License, Version 2.0 (see `LICENSE`).

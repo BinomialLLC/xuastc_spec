@@ -18,11 +18,18 @@ cause any modified files to carry prominent notices stating that you changed the
 files (see Apache License 2.0 § 4(b)).
 
 Corpus Attribution:
-- Cases `01` through `28` and `34` through `43` in `corpus/` (both RGB and
-  derived alpha channels) are encoded strictly from images of the Kodak
-  Lossless True Color Image Suite (`kodim01.png` through `kodim24.png`),
-  released by the Eastman Kodak Company for unrestricted research and
-  non-commercial/public image-compression testing and evaluation.
+- Cases `01` through `28` and `34` through `43` in `corpus/` (`.ktx2` inputs,
+  `.astc` reference outputs, and `.png` reference renders) are encoded from
+  images of Eastman Kodak Company's Photo CD Photo Sampler disc (`kodim01`
+  through `kodim24`). These sample assets are NOT copyrighted or owned by
+  Binomial LLC and are distributed independently of the Apache License,
+  Version 2.0, under Eastman Kodak Company's Photo CD Photo Sampler RIGHTS.USE
+  terms ("for any purpose associated with electronic imaging", requiring
+  photographer picture credits on unmodified/cropped/resized reproductions in
+  cases `01`–`22`, `26`–`28`, and `34`–`43`, and prohibiting photographer
+  credits on substantially altered/composited RGBA derivatives in cases `23`,
+  `24`, and `25`). See `corpus/image_license.txt` for the verbatim RIGHTS.USE
+  terms and complete per-image photographer credits.
 - Cases `29` through `33` (`*_synth_*`), cases `44` through `64`
   (coverage-gap vectors `44`–`64`, including `52_8x8_zstd_s5_gt1mib_side`,
   `53_4x4_gap_dfd_bt2020_s0`, and stripe/RUN/DCT-run gap cases `54`–`64`),
