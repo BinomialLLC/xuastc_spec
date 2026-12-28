@@ -1,0 +1,6 @@
+name = "xuastc_proofs"
+version = "0.1.0"
+defaultTargets = ["XuastcProofs"]
+
+[[lean_lib]]
+name = "XuastcProofs"

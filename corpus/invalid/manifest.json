@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "description": "XUASTC LDR Negative Conformance & Robustness Suite (40 non-conformant .ktx2 files that every conforming decoder must reject cleanly with non-zero exit code and zero panics/crashes/OOMs)",
+  "case_count": 40,
+  "cases": [
+    {
+      "id": "inv_01_truncated_sgd_padding",
+      "ktx2": "inv_01_truncated_sgd_padding.ktx2",
+      "ktx2_bytes": 148,
+      "ktx2_sha256": "ae91074803730424870bdd0b6ef0beec0d7124493613791075ed8803dc389f7f",
+      "title": "Truncated sgdPadding (148-byte file with meta_end=148, sgdByteOffset=152)",
+      "expected": "reject",
+      "fault": "Valid KTX2 header (levelCount=1, dfd=104..148, kvd=0, sgdByteOffset=152) truncated at 148 bytes before 4-byte sgdPadding; must fail bounds check without OOB slice panic.",
+      "target_finding": "R-01 / KTX2-SgdPadding-Trunc"
+    },
+    {
+      "id": "inv_02_bad_zstd_checksum",
+      "ktx2": "inv_02_bad_zstd_checksum.ktx2",
+      "ktx2_bytes": 880,
+      "ktx2_sha256": "673ae024661f0e3e379a039461b9cb4f35ae6ef4f636c4e5a06f73db22529a56",
+      "title": "Invalid Zstd XXH64 content checksum (1 bit altered)",
+      "expected": "reject",
+      "fault": "Copy of valid 43_8x8_dct_q12_5_halfstep_zstd_cksum.ktx2 with 1 bit altered in the trailing 4-byte XXH64 checksum of Zstd side section 1 (mode_bytes); must reject checksum mismatch.",
+      "target_finding": "R-07 / Zstd-Checksum"
+    },
+    {
+      "id": "inv_03_oversized_2gib_fcs",
+      "ktx2": "inv_03_oversized_2gib_fcs.ktx2",
+      "ktx2_bytes": 318,
+      "ktx2_sha256": "b17167341c6eb2f1b3b98d71604cd09db3a1e6ffec7628b5f32d175802236753",
+      "title": "Oversized 2 GiB declared Zstd Frame_Content_Size (14-byte frame)",
+      "expected": "reject",
+      "fault": "Valid KTX2 header with a 14-byte Zstd side section declaring Frame_Content_Size = 2,147,483,647 (INT32_MAX) and mismatched 65535x65535 SystemHeader; must reject via ExpectedLayout / size bound / capped alloc without OOM.",
+      "target_finding": "R-05, R-08 / Zstd-Oversized-FCS"
+    },
+    {
+      "id": "inv_04_ktx2_levelcount_33",
+      "ktx2": "inv_04_ktx2_levelcount_33.ktx2",
+      "ktx2_bytes": 1349,
+      "ktx2_sha256": "530e26fe16fb047e964f810ec8b7067dbde008cf43eba2f790f1ffec5920e66b",
+      "title": "Excessive KTX2 levelCount = 33",
+      "expected": "reject",
+      "fault": "KTX2 header with levelCount=33 exceeding both the 16-level normative cap and max_mips; must reject cleanly without >= 32 shift overflow panic.",
+      "target_finding": "R-03 / KTX2-LevelCount"
+    },
+    {
+      "id": "inv_05_ktx2_width_65535_layers_70000",
+      "ktx2": "inv_05_ktx2_width_65535_layers_70000.ktx2",
+      "ktx2_bytes": 310,
+      "ktx2_sha256": "1e3759db67b8a9a312ce6ae18b952747ce9aa382629acd830bb94ca463bc4918",
+      "title": "Excessive KTX2 dimensions (65535x65535) and layerCount (70000)",
+      "expected": "reject",
+      "fault": "KTX2 header with pixelWidth=65535, pixelHeight=65535, layerCount=70000 exceeding 16384 / 65535 / DEFAULT_MAX_BLOCKS caps; must reject cleanly before large allocation.",
+      "target_finding": "R-03 / KTX2-Dims-Layers"
+    },
+    {
+      "id": "inv_06_noncanonical_leb128_varint",
+      "ktx2": "inv_06_noncanonical_leb128_varint.ktx2",
+      "ktx2_bytes": 308,
+      "ktx2_sha256": "ccdec320ffae217f8770712cef66532612f62c8ecbfd8651d455e1f6c68a3ac5",
+      "title": "Non-canonical 2-byte LEB128 varint (80 00) in Syntax 5",
+      "expected": "reject",
+      "fault": "Syntax 5 (05 54 ...) striped full-Zstd container with valid magic 0x54 and an overlong 2-byte LEB128 varint 80 00 in the offset table; must reject non-canonical varints.",
+      "target_finding": "R-09 / LEB128-NonCanonical"
+    },
+    {
+      "id": "inv_07_image_outside_level",
+      "ktx2": "inv_07_image_outside_level.ktx2",
+      "ktx2_bytes": 326,
+      "ktx2_sha256": "3f5dd37de643ed75741c62e96abbe3fe8bb67d45a626151aa49e6fb8f0a2edf5",
+      "title": "SGD seek-table slice exceeds levels[0].byteLength",
+      "expected": "reject",
+      "fault": "KTX2 seek-table entry where m_slice_byte_offset + m_slice_byte_length > levels[0].byteLength while remaining within total file size; must enforce per-level bounds.",
+      "target_finding": "R-04 / KTX2-SeekTable-Bounds"
+    },
+    {
+      "id": "inv_08_stripe_seam_violation",
+      "ktx2": "inv_08_stripe_seam_violation.ktx2",
+      "ktx2_bytes": 339,
+      "ktx2_sha256": "f54800e64216d69dda4d78c5f8ad6e18d28420afdc8e2bac351ba6aac8730953",
+      "title": "Isolated Syntax 5 stripe seam rule violation on 6x6 blocks",
+      "expected": "reject",
+      "fault": "Fully valid Syntax 5 (05 54 02) striped full-Zstd 6x6 container (6x18, 1x3 blocks) whose two stripes have valid headers, side streams, and sync markers, with num_block_rows=[1, 2]; violates ONLY the 6x6 multiple-of-2 stripe seam rule (removing the seam check would decode cleanly).",
+      "target_finding": "R-09 / Stripes-Seam-Rule"
+    },
+    {
+      "id": "inv_09_zstd_unknown_fcs",
+      "ktx2": "inv_09_zstd_unknown_fcs.ktx2",
+      "ktx2_bytes": 845,
+      "ktx2_sha256": "3aebe956246742d47edf92bcd332d9b64e1af2178df3c9a2b20c3b7fba3c8a3f",
+      "title": "Zstd side section with unknown Frame_Content_Size (streaming frame)",
+      "expected": "reject",
+      "fault": "Zstd side section 1 (mode_bytes) encoded with FCS_Flag=0 and Single_Segment_Flag=0 (streaming frame without declared Frame_Content_Size); must reject missing FCS.",
+      "target_finding": "R-06 / Zstd-Unknown-FCS"
+    },
+    {
+      "id": "inv_10_nonzero_sgd_padding",
+      "ktx2": "inv_10_nonzero_sgd_padding.ktx2",
+      "ktx2_bytes": 310,
+      "ktx2_sha256": "cbb130c9f76c362a1cd1ba47a669d2877705c1b324aebde1630dd55904fe3827",
+      "title": "Non-zero sgdPadding byte (0xFF at byte 149)",
+      "expected": "reject",
+      "fault": "Contiguous valid-length KTX2 (meta_end=148, sgdByteOffset=152) with 0xFF in sgdPadding byte 149; must enforce zero-filled sgdPadding.",
+      "target_finding": "R-02 / KTX2-SgdPadding-NonZero"
+    },
+    {
+      "id": "inv_11_small_header_oversized_fcs",
+      "ktx2": "inv_11_small_header_oversized_fcs.ktx2",
+      "ktx2_bytes": 920,
+      "ktx2_sha256": "780bda122199cb5adda5496bd78f05258afb00ebf91c99daa4da60a3f666068b",
+      "title": "Small valid SystemHeader (54x54 6x6 = 81 blocks) + oversized 2 GiB declared Zstd FCS",
+      "expected": "reject",
+      "fault": "Valid KTX2 and matching 54x54 6x6 (81-block) SystemHeader that passes ExpectedLayout and DEFAULT_MAX_BLOCKS, paired with a 12-byte Zstd side section (mode_bytes) declaring Frame_Content_Size = 2,147,483,647 (INT32_MAX); must reject at the Zstd FCS / num_blocks * 1024 budget cap before allocation.",
+      "target_finding": "R-08 / Zstd-Budget-Oversized-FCS"
+    },
+    {
+      "id": "inv_12_ktx2_layercount_65536",
+      "ktx2": "inv_12_ktx2_layercount_65536.ktx2",
+      "ktx2_bytes": 246,
+      "ktx2_sha256": "cadf6c4f40908accdcaec7ff284f69d4b2683f7cc363e8870f4a61a22cad0671",
+      "title": "KTX2 layerCount = 65536 (valid 32x32 dims)",
+      "expected": "reject",
+      "fault": "Valid 32x32 KTX2 with layerCount=65536 exceeding the 65535 normative cap (isolates layerCount from dimension limits; note: sgdByteLength remains 12 bytes to keep the vector compact, so decoders that check SGD size before layerCount also reject cleanly).",
+      "target_finding": "R-03 / KTX2-LayerCount"
+    },
+    {
+      "id": "inv_13_bad_sync_marker",
+      "ktx2": "inv_13_bad_sync_marker.ktx2",
+      "ktx2_bytes": 556,
+      "ktx2_sha256": "391627a0eecbdb455ebfaaa5470a2373b7f97d759b505ffd67a227d6c74e6086",
+      "title": "Invalid final 0xAF sync marker in Syntax 2 raw_bits",
+      "expected": "reject",
+      "fault": "Valid synthetic Syntax 2 file with the final raw_bits byte (holding the 0xAF sync marker) inverted; must fail the final sync marker check.",
+      "target_finding": "R-11 / Sync-Marker"
+    },
+    {
+      "id": "inv_14_unread_side_stream_byte",
+      "ktx2": "inv_14_unread_side_stream_byte.ktx2",
+      "ktx2_bytes": 8556,
+      "ktx2_sha256": "67c588815cf343c57ba18df8417ab962f33f7f8745e81740c93db8cd55dd38d2",
+      "title": "Unread trailing byte in Syntax 5 side stream sub-span",
+      "expected": "reject",
+      "fault": "Valid Syntax 5 striped file with 1 extra byte appended to decompressed mode_bytes (re-compressed with valid Zstd FCS); last stripe leaves 1 byte unread, violating exact consumption.",
+      "target_finding": "R-10 / Exact-Consumption"
+    },
+    {
+      "id": "inv_15_run_past_row_end",
+      "ktx2": "inv_15_run_past_row_end.ktx2",
+      "ktx2_bytes": 559,
+      "ktx2_sha256": "8f1281b405dab153d26c9168cacfdea2365403b71d10411e82474654d35825a7",
+      "title": "RUN command extends past end of block row (Syntax 2, balanced total blocks)",
+      "expected": "reject",
+      "fault": "Valid Syntax 2 file (70x4 = 280 blocks) with cmd[4] at (67,0) changed from RUN 3 to RUN 4 (crosses row 0 end by 1 block) and cmd[9] on row 1 trimmed from RUN 3 to RUN 2 so total blocks stay 280 and every side stream + 0xAF sync marker remain balanced; isolates the row-boundary RUN check.",
+      "target_finding": "R-11 / RUN-Row-Bound"
+    },
+    {
+      "id": "inv_16_reuse_solid_block",
+      "ktx2": "inv_16_reuse_solid_block.ktx2",
+      "ktx2_bytes": 560,
+      "ktx2_sha256": "a22fe72cbbff535c2fb2c0b5626082be67faffd57e60712afa39ceb9657973c1",
+      "title": "REUSE_CFG_ENDPOINTS_LEFT targeting a SOLID block (Syntax 2)",
+      "expected": "reject",
+      "fault": "Valid Syntax 2 file (48_4x4_gap_run64_s2, 70x4 = 280 blocks) where blocks (2,0)..(66,0) are SOLID (0x03 + RUN 64) and cmd[4] (RUN 3 at (67,0)) is replaced with REUSE_LEFT (0x07) + RUN 2 (0x05), keeping total blocks = 280; must reject reusing configuration/endpoints from a SOLID block (tm_index == -1).",
+      "target_finding": "R-11 / Reuse-Solid"
+    },
+    {
+      "id": "inv_17_mismatched_stripe_headers",
+      "ktx2": "inv_17_mismatched_stripe_headers.ktx2",
+      "ktx2_bytes": 8508,
+      "ktx2_sha256": "6b1cff85ecb7117d27c818281b7573f9d105f1e2a3886cae24d7d553f73362b0",
+      "title": "Mismatched stripe System Header in Syntax 5 container (sRGB flag altered)",
+      "expected": "reject",
+      "fault": "Valid Syntax 5 16-stripe file with ONLY bit 9 (srgb_decode) of stripe 1 raw_bits SystemHeader altered (valid dimensions/block size, disagrees with stripe 0); must reject mismatched stripe headers.",
+      "target_finding": "R-09 / Stripe-Header-Mismatch"
+    },
+    {
+      "id": "inv_18_zstd_nonzero_dict_id",
+      "ktx2": "inv_18_zstd_nonzero_dict_id.ktx2",
+      "ktx2_bytes": 557,
+      "ktx2_sha256": "e3d6684500ad27fa6d52e4555755805e870aa46a660c7ab0c22b8e0a509cee05",
+      "title": "Zstd side section with non-zero Dictionary_ID (0x42)",
+      "expected": "reject",
+      "fault": "Valid Syntax 2 file with mode_bytes Zstd frame patched to Dict_ID_Flag=1 and Dictionary_ID=0x42; XUASTC LDR uses no external Zstd dictionaries so decoders must reject.",
+      "target_finding": "R-06 / Zstd-DictID"
+    },
+    {
+      "id": "inv_19_arith_get_bits_overflow",
+      "ktx2": "inv_19_arith_get_bits_overflow.ktx2",
+      "ktx2_bytes": 246,
+      "ktx2_sha256": "3a33ee0253314f6614575c5e8880c07b27513be1120d81f6bbc4222ef07924cd",
+      "title": "Non-conformant arithmetic stream triggering get_bits(16) v >= 2^16 mid-header",
+      "expected": "reject",
+      "fault": "Valid 246-byte Syntax 0 file (29_synth_4x4_solid_arith_s0_nodct) with ONLY 3 arithmetic payload bytes patched (offsets 198..200: 40 07 FE -> 3F FE FF, yielding prefix 08 3F FE FF) so version=1, block_size_index=0, and srgb=0 all pass before width=get_bits(16) overflows with v=65536==2^16 (length=0x3FFF); decoders must reject cleanly without leaving length unrenormalized and dividing by zero (SIGFPE) on height=get_bits(16).",
+      "target_finding": "R-12 / Arith-GetBits-DivZero"
+    },
+    {
+      "id": "inv_20_bad_dfd_transfer",
+      "ktx2": "inv_20_bad_dfd_transfer.ktx2",
+      "ktx2_bytes": 246,
+      "ktx2_sha256": "2477d3f22ac4ba154d58767f4f16d9d36374244c261e1ef49bdd7ec872fb3e61",
+      "title": "Invalid KTX2 DFD transferFunction = 99 (byte +14; colorPrimaries = 1 valid)",
+      "expected": "reject",
+      "fault": "Copy of valid 29_synth_4x4_solid_arith_s0_nodct.ktx2 with DFD byte +13 (colorPrimaries) = 1 (valid BT.709) and DFD byte +14 (transferFunction) = 99 (invalid; XUASTC LDR allows only 1 Linear or 2 sRGB); catches off-by-one DFD readers checking byte +13 or skipping transferFunction validation.",
+      "target_finding": "R-03 / DFD-TransferFunction"
+    },
+    {
+      "id": "inv_21_dct_run_lands_on_end",
+      "ktx2": "inv_21_dct_run_lands_on_end.ktx2",
+      "ktx2_bytes": 361,
+      "ktx2_sha256": "3c9a9204629832e626a0a09b7f7bc94b1e8c0542c581746f05eade65ff9fcd24",
+      "title": "DCT AC run landing exactly at grid end (zig = 1 + 15 == 16 == total)",
+      "expected": "reject",
+      "fault": "Syntax 2 4x4 DCT block with AC run=15 from pos=1 so pos+run == total (16); normative DCT rule requires zig < total strictly (catches <= vs < bug).",
+      "target_finding": "R-11 / DCT-Run-End"
+    },
+    {
+      "id": "inv_22_dct_run_65",
+      "ktx2": "inv_22_dct_run_65.ktx2",
+      "ktx2_bytes": 361,
+      "ktx2_sha256": "98463941d0ed434847f46e079121e130763456dd27120f05e90d832d151cebb6",
+      "title": "Invalid DCT AC run symbol = 65 in Zstd profile (64 is EOB, 65..255 invalid)",
+      "expected": "reject",
+      "fault": "Syntax 2 4x4 DCT block with AC run byte 65 (only 0..total-1-pos and 64=EOB are legal); must reject invalid run symbol.",
+      "target_finding": "R-11 / DCT-Run-65"
+    },
+    {
+      "id": "inv_23_dct_q_0",
+      "ktx2": "inv_23_dct_q_0.ktx2",
+      "ktx2_bytes": 305,
+      "ktx2_sha256": "c2a60ceb2d5842fc90434f2b390d23a9ed7619edcdd5a242db35d775a546258e",
+      "title": "Invalid DCT quality field = 0 (must be in [1, 200])",
+      "expected": "reject",
+      "fault": "Syntax 2 level header with UseDCT=1 and 8-bit q_field=0; valid DCT quality range is [1, 200].",
+      "target_finding": "R-11 / DCT-Q-Range"
+    },
+    {
+      "id": "inv_24_dct_q_201",
+      "ktx2": "inv_24_dct_q_201.ktx2",
+      "ktx2_bytes": 305,
+      "ktx2_sha256": "05d4cfe51c3e544f95daa27598ba3c5d6d508848cac4e1c49be0b67e155e134d",
+      "title": "Invalid DCT quality field = 201 (must be in [1, 200])",
+      "expected": "reject",
+      "fault": "Syntax 2 level header with UseDCT=1 and 8-bit q_field=201; valid DCT quality range is [1, 200].",
+      "target_finding": "R-11 / DCT-Q-Range"
+    },
+    {
+      "id": "inv_25_run_at_first_block",
+      "ktx2": "inv_25_run_at_first_block.ktx2",
+      "ktx2_bytes": 301,
+      "ktx2_sha256": "23b45d22bc918055511d0012f260ed0bd55d25b49a102672f67de37353394c83",
+      "title": "RUN command at first block (0, 0) with no predecessor",
+      "expected": "reject",
+      "fault": "Syntax 2 8x8 (2x2 blocks) level whose first command is RUN 1 at (0, 0); must reject RUN with no prior block.",
+      "target_finding": "R-11 / RUN-First-Block"
+    },
+    {
+      "id": "inv_26_dpcm_from_solid",
+      "ktx2": "inv_26_dpcm_from_solid.ktx2",
+      "ktx2_bytes": 378,
+      "ktx2_sha256": "25c4743200e41e93c436d73a42f5bc369139f95657d37206c9f96e14652801d2",
+      "title": "Endpoint DPCM referencing a SOLID block predictor",
+      "expected": "reject",
+      "fault": "Syntax 2 level where block (0,0) is SOLID and block (1,0) uses endpoint DPCM delta 0 (-1, 0) targeting that SOLID block; must reject.",
+      "target_finding": "R-11 / DPCM-Solid-Pred"
+    },
+    {
+      "id": "inv_27_dpcm_reuse_idx_32",
+      "ktx2": "inv_27_dpcm_reuse_idx_32.ktx2",
+      "ktx2_bytes": 387,
+      "ktx2_sha256": "0fb81ec6545fbefb28debc33cf4a4278525ad272668344fe7352e8398b5bc65c",
+      "title": "Out-of-range endpoint DPCM reuse delta index = 32 (valid 0..31)",
+      "expected": "reject",
+      "fault": "Syntax 2 level with endpoint_dpcm_reuse_indices byte = 32 (table has 32 entries 0..31); must reject without OOB table read.",
+      "target_finding": "R-11 / DPCM-Reuse-Idx"
+    },
+    {
+      "id": "inv_28_dpcm_oob_above",
+      "ktx2": "inv_28_dpcm_oob_above.ktx2",
+      "ktx2_bytes": 387,
+      "ktx2_sha256": "30d2da061809b980d0bace792260f957055f2dfed06e4dd1c3aea6d01473ba25",
+      "title": "Endpoint DPCM reuse delta pointing above top edge (by < 0)",
+      "expected": "reject",
+      "fault": "Syntax 2 level where block (1,0) uses reuse delta index 6 (dy = -1), pointing to row -1 above image/stripe top; must reject.",
+      "target_finding": "R-11 / DPCM-OOB-Pred"
+    },
+    {
+      "id": "inv_29_tm_hash_empty",
+      "ktx2": "inv_29_tm_hash_empty.ktx2",
+      "ktx2_bytes": 302,
+      "ktx2_sha256": "6992ddd4acb64b0fec2983c1a992c2c9a40e1f83249cd43e593d013a1973c89f",
+      "title": "Trial-mode hash lookup referencing an empty hash slot",
+      "expected": "reject",
+      "fault": "Syntax 2 level where block (0,0) sets TM-hash-hit flag and indexes empty slot 5 before any trial mode was cached; must reject.",
+      "target_finding": "R-11 / TM-Hash-Empty"
+    },
+    {
+      "id": "inv_30_part_hash_empty",
+      "ktx2": "inv_30_part_hash_empty.ktx2",
+      "ktx2_bytes": 303,
+      "ktx2_sha256": "0e3456bfef3afb2889614b445a80b8fe7cbb1102e6389d3fd2fb3d75ac156c74",
+      "title": "Partition hash lookup referencing an empty hash slot",
+      "expected": "reject",
+      "fault": "Syntax 2 2-subset block setting partition-hash-hit flag and indexing empty slot 9 before any partition was cached; must reject.",
+      "target_finding": "R-11 / Part-Hash-Empty"
+    },
+    {
+      "id": "inv_31_zstd_total_over_budget",
+      "ktx2": "inv_31_zstd_total_over_budget.ktx2",
+      "ktx2_bytes": 6308,
+      "ktx2_sha256": "34d1bd256140b9e36f3c75ede54a6f45b803a8563696345436b2944c0ee97273",
+      "title": "Aggregate Zstd side-section sum exceeds num_blocks * 1024 (6000 > 4096)",
+      "expected": "reject",
+      "fault": "Syntax 2 4-block level where solid (3000 B) and ep8 (3000 B) each pass per-section budget (<= 4096 B) but total 6000 B > 4 * 1024; isolates running-sum check.",
+      "target_finding": "R-08 / Zstd-Total-Budget"
+    },
+    {
+      "id": "inv_32_zstd_fcs_mismatch",
+      "ktx2": "inv_32_zstd_fcs_mismatch.ktx2",
+      "ktx2_bytes": 304,
+      "ktx2_sha256": "9fb02d3bd7306352a494dece8d4c64f8858abcd9c9990d7b3cda5fffae37e325",
+      "title": "Zstd declared Frame_Content_Size (13) mismatches actual payload (12)",
+      "expected": "reject",
+      "fault": "Syntax 2 level where solid Zstd frame declares Frame_Content_Size = 13 but raw block carries only 12 bytes; must reject actual != declared.",
+      "target_finding": "R-06 / Zstd-FCS-Mismatch"
+    },
+    {
+      "id": "inv_33_ktx2_kvd_duplicate_key",
+      "ktx2": "inv_33_ktx2_kvd_duplicate_key.ktx2",
+      "ktx2_bytes": 328,
+      "ktx2_sha256": "621b0431c2bdd3adb4c4683b9e84fd039789605da17c995d48cf45bfc8ced052",
+      "title": "Duplicate Key/Value Data key ('a') in KTX2 container",
+      "expected": "reject",
+      "fault": "Valid 8x8 KTX2 container with two KVD entries sharing key 'a'; KTX2 forbids duplicate KVD keys.",
+      "target_finding": "R-03 / KVD-Duplicate-Key"
+    },
+    {
+      "id": "inv_34_ktx2_kvd_nonzero_padding",
+      "ktx2": "inv_34_ktx2_kvd_nonzero_padding.ktx2",
+      "ktx2_bytes": 312,
+      "ktx2_sha256": "3d2bf4142a49eae08be3bb40c4209841bdbc19c4289a50caaf74f353e1309caa",
+      "title": "Non-zero KVD valuePadding byte (0x01) in KTX2 container",
+      "expected": "reject",
+      "fault": "Valid 8x8 KTX2 container whose 3-byte KVD entry ('a\\0b') is followed by padding byte 0x01 instead of 0x00; must enforce zero-filled valuePadding.",
+      "target_finding": "R-02 / KVD-NonZero-Padding"
+    },
+    {
+      "id": "inv_35_ktx2_kvd_4097_entries",
+      "ktx2": "inv_35_ktx2_kvd_4097_entries.ktx2",
+      "ktx2_bytes": 45464,
+      "ktx2_sha256": "c726cc863389a61e9a43b3828ef22740aa46fdb231632d5f03139fe72058edea",
+      "title": "KTX2 Key/Value Data exceeds 4,096-entry normative cap (4,097 entries)",
+      "expected": "reject",
+      "fault": "Valid 8x8 KTX2 container with 4,097 distinct valid KVD entries; must reject > BASISU_MAX_KEY_VALUE_ENTRIES (4,096).",
+      "target_finding": "R-03 / KVD-Entry-Limit"
+    },
+    {
+      "id": "inv_36_ktx2_faces6_nonsquare",
+      "ktx2": "inv_36_ktx2_faces6_nonsquare.ktx2",
+      "ktx2_bytes": 304,
+      "ktx2_sha256": "e213fc30f8139d3e80c4833d41deb83fbf7b6b847169429e010507be8e5da7fe",
+      "title": "Non-square cubemap (faceCount = 6 with 8x4 dimensions)",
+      "expected": "reject",
+      "fault": "KTX2 container with faceCount=6 and pixelWidth=8 != pixelHeight=4; cubemaps must be square.",
+      "target_finding": "R-03 / KTX2-Cube-Square"
+    },
+    {
+      "id": "inv_37_ktx2_dfd_bad_block_size",
+      "ktx2": "inv_37_ktx2_dfd_bad_block_size.ktx2",
+      "ktx2_bytes": 304,
+      "ktx2_sha256": "60c17b0f834f0cf0ce47d42777441e52b3c8a5a1423f469fc2ef7aba9c9f2c1b",
+      "title": "Illegal ASTC block size (5x6) in KTX2 DFD texelBlockDimension",
+      "expected": "reject",
+      "fault": "Valid 8x8 KTX2 container with DFD texelBlockDimension patched to (4, 5) = 5x6, which is not one of the 14 legal 2D ASTC block sizes.",
+      "target_finding": "R-03 / DFD-Block-Size"
+    },
+    {
+      "id": "inv_38_s3_reserved_flags",
+      "ktx2": "inv_38_s3_reserved_flags.ktx2",
+      "ktx2_bytes": 117117,
+      "ktx2_sha256": "8808187347a222de42107735a95ba47067da531d6978818c8d02622b87b21f6c",
+      "title": "Reserved flags bit 1 set in Syntax 3 striped container header",
+      "expected": "reject",
+      "fault": "Valid Syntax 3 striped arithmetic container (from Case 04) with reserved flags bit 1 set (only bit 0 priming is legal); must reject.",
+      "target_finding": "R-09 / S3-Reserved-Flags"
+    },
+    {
+      "id": "inv_39_s4_offset_past_end",
+      "ktx2": "inv_39_s4_offset_past_end.ktx2",
+      "ktx2_bytes": 87999,
+      "ktx2_sha256": "4f8c10a82855cdda678005b38a6c5887fb5b7bef3edd6134cf335ec1b3c05f12",
+      "title": "Syntax 4 stripe side-stream offset (0xFFFFFFFF) past decompressed end",
+      "expected": "reject",
+      "fault": "Valid Syntax 4 striped hybrid container (from Case 15) with first non-empty side-stream stripe offset patched to 0xFFFFFFFF; must reject.",
+      "target_finding": "R-09 / S4-Offset-OOB"
+    },
+    {
+      "id": "inv_40_s5_varint_33bit_overflow",
+      "ktx2": "inv_40_s5_varint_33bit_overflow.ktx2",
+      "ktx2_bytes": 163350,
+      "ktx2_sha256": "d2832467267cfc57bf13d8a58017fcd8e1fc770b755c6fce64bc7875c12b15ea",
+      "title": "Syntax 5 LEB128 5-byte varint overflowing UINT32_MAX (last byte 0x10 > 0x0F)",
+      "expected": "reject",
+      "fault": "Valid Syntax 5 striped full-Zstd container (from Case 08) with first offset-table varint replaced by 80 80 80 80 10 (2^32, 33 bits); must reject > UINT32_MAX.",
+      "target_finding": "R-09 / S5-LEB128-Overflow"
+    }
+  ]
+}

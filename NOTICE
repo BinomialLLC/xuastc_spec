@@ -1,0 +1,40 @@
+XUASTC LDR Specification & Conformance Suite
+Derived from the Basis Universal™ Supercompressed GPU Texture Compression Library
+
+Copyright © 2016–2026 Binomial LLC.
+All rights reserved except as granted under the Apache License, Version 2.0
+(see LICENSE).
+"Basis Universal" is a trademark of Binomial LLC.
+
+The specification documents in `spec/` and the verification tooling in this
+repository are licensed under the Apache License, Version 2.0, unless otherwise
+explicitly indicated.
+
+Redistributions or derivative works must include a readable copy of the
+attribution notices from this NOTICE file (see Apache License 2.0 § 4(d)).
+
+If you modify the specifications or tooling and redistribute the files, you must
+cause any modified files to carry prominent notices stating that you changed the
+files (see Apache License 2.0 § 4(b)).
+
+Corpus Attribution:
+- Cases `01` through `28` and `34` through `43` in `corpus/` (both RGB and
+  derived alpha channels) are encoded strictly from images of the Kodak
+  Lossless True Color Image Suite (`kodim01.png` through `kodim24.png`),
+  released by the Eastman Kodak Company for unrestricted research and
+  non-commercial/public image-compression testing and evaluation.
+- Cases `29` through `33` (`*_synth_*`), cases `44` through `64`
+  (coverage-gap vectors `44`–`64`, including `52_8x8_zstd_s5_gt1mib_side`,
+  `53_4x4_gap_dfd_bt2020_s0`, and stripe/RUN/DCT-run gap cases `54`–`64`),
+  `corpus/invalid/inv_01` through `inv_40`, `corpus/astc_unit/`,
+  `corpus/synthetic_stress/`, and `corpus/extended_stress/` are
+  programmatically generated test vectors licensed under the Apache License,
+  Version 2.0 (zero external assets).
+
+External Standards Referenced by the Specifications:
+- Khronos KTX™ File Format Specification v2.0 (https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)
+- Khronos Data Format Specification (ASTC chapter, https://registry.khronos.org/DataFormat/)
+- Zstandard Compression and the 'application/zstd' Media Type (IETF RFC 8878)
+
+This software, documentation, test corpus, and specifications are provided
+"as is", without warranty of any kind (see Apache License 2.0 §§ 7–8).

@@ -1,0 +1,31 @@
+# Candidate decoder build artifacts and outputs
+out/
+out_unit/
+build/
+target/
+dist/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Lean 4 build cache (proofs/)
+.lake/
+lake-manifest.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,6 @@
+name = "xuastc_laws"
+version = "0.1.0"
+defaultTargets = ["XuastcLaws"]
+
+[[lean_lib]]
+name = "XuastcLaws"

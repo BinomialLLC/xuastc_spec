@@ -1,0 +1,9 @@
+# Preserve exact LF line endings for SHA-256 / FNV-1a verified manifests, traces, scripts, and hex tables across Windows/macOS/Linux
+*.tsv text eol=lf
+*.hex.txt text eol=lf
+*.jsonl text eol=lf
+*.sh text eol=lf
+*.ktx2 binary
+*.astc binary
+*.png binary
+*.zip binary

@@ -1,0 +1,4 @@
+ff00fe00fd00fc0003ff02ff01ff00ff
+fffffefffdfffcff03fe02fe01fe00fe
+fffefefefdfefcfe03fd02fd01fd00fd
+fffdfefdfdfdfcfd03fc02fc01fc00fc

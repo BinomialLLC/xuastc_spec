@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "description": "100% synthetic Apache-2.0 XUASTC LDR KTX2 stress corpus: 2,464 compact KTX2 files (176 per ASTC block size across all 14 block sizes), 8,469 decoded images, 8-way bit-exact verified across C++ basisu_transcoder, Rust xuastc-dec, C# BasisUniversal.XuastcDec, and five independent clean-room decoders (three Rust, one C++17, one Python 3.14 + NumPy).",
+  "archive": "synthetic_stress.zip",
+  "archive_compression": "ZIP_DEFLATED",
+  "archive_bytes": 7078607,
+  "archive_sha256": "6e269166e385f2f1440d25d31db20b4b7b1cffb0fde65267c46ec828ebaf6e3f",
+  "hashes_tsv": "hashes.tsv",
+  "hashes_tsv_bytes": 2383192,
+  "hashes_tsv_sha256": "eb53f50b108a4951af198e59335fdc4d464dbaf8b5d915315e69c0cccc6e848a",
+  "total_files": 2464,
+  "total_images": 8469,
+  "verification": {
+    "mode": "8-way bit-exact SHA-256 consensus",
+    "decoders": [
+      "C++ basisu_transcoder",
+      "Rust xuastc-dec",
+      "C# BasisUniversal.XuastcDec",
+      "Clean-room Rust decoder A",
+      "Clean-room Rust decoder B",
+      "Clean-room Rust decoder C",
+      "Clean-room C++17 decoder",
+      "Clean-room Python 3.14 + NumPy decoder"
+    ],
+    "consensus_tsv_sha256": "1e1e5d78d36bcc537d93f8386d0893bccbefbe42ec5d638928d20b43f89b2dfd",
+    "mismatches": 0,
+    "errors": 0
+  },
+  "coverage": {
+    "block_size_files": {
+      "4x4": 176,
+      "5x4": 176,
+      "5x5": 176,
+      "6x5": 176,
+      "6x6": 176,
+      "8x5": 176,
+      "8x6": 176,
+      "10x5": 176,
+      "10x6": 176,
+      "8x8": 176,
+      "10x8": 176,
+      "10x10": 176,
+      "12x10": 176,
+      "12x12": 176
+    },
+    "block_size_x_syntax_images": {
+      "4x4": {
+        "s0": 307,
+        "s1": 39,
+        "s2": 41,
+        "s3": 75,
+        "s4": 52,
+        "s5": 53
+      },
+      "5x4": {
+        "s0": 307,
+        "s1": 39,
+        "s2": 41,
+        "s3": 75,
+        "s4": 52,
+        "s5": 53
+      },
+      "5x5": {
+        "s0": 307,
+        "s1": 39,
+        "s2": 41,
+        "s3": 75,
+        "s4": 52,
+        "s5": 53
+      },
+      "6x5": {
+        "s0": 307,
+        "s1": 39,
+        "s2": 41,
+        "s3": 75,
+        "s4": 52,
+        "s5": 53
+      },
+      "6x6": {
+        "s0": 306,
+        "s1": 39,
+        "s2": 41,
+        "s3": 77,
+        "s4": 52,
+        "s5": 52
+      },
+      "8x5": {
+        "s0": 361,
+        "s1": 39,
+        "s2": 41,
+        "s3": 81,
+        "s4": 52,
+        "s5": 52
+      },
+      "8x6": {
+        "s0": 356,
+        "s1": 39,
+        "s2": 41,
+        "s3": 86,
+        "s4": 52,
+        "s5": 52
+      },
+      "10x5": {
+        "s0": 361,
+        "s1": 39,
+        "s2": 41,
+        "s3": 81,
+        "s4": 52,
+        "s5": 52
+      },
+      "10x6": {
+        "s0": 356,
+        "s1": 39,
+        "s2": 41,
+        "s3": 86,
+        "s4": 52,
+        "s5": 52
+      },
+      "8x8": {
+        "s0": 354,
+        "s1": 39,
+        "s2": 41,
+        "s3": 88,
+        "s4": 52,
+        "s5": 52
+      },
+      "10x8": {
+        "s0": 354,
+        "s1": 39,
+        "s2": 41,
+        "s3": 88,
+        "s4": 52,
+        "s5": 52
+      },
+      "10x10": {
+        "s0": 352,
+        "s1": 39,
+        "s2": 41,
+        "s3": 90,
+        "s4": 52,
+        "s5": 52
+      },
+      "12x10": {
+        "s0": 352,
+        "s1": 39,
+        "s2": 41,
+        "s3": 90,
+        "s4": 52,
+        "s5": 52
+      },
+      "12x12": {
+        "s0": 352,
+        "s1": 39,
+        "s2": 41,
+        "s3": 90,
+        "s4": 52,
+        "s5": 52
+      }
+    },
+    "syntax_images": {
+      "s0": 4732,
+      "s1": 546,
+      "s2": 574,
+      "s3": 1157,
+      "s4": 728,
+      "s5": 732
+    },
+    "l0_syntax_images": {
+      "s0": 490,
+      "s1": 462,
+      "s2": 490,
+      "s3": 546,
+      "s4": 616,
+      "s5": 644
+    },
+    "l1_plus_syntax_images": {
+      "s0": 4242,
+      "s1": 84,
+      "s2": 84,
+      "s3": 611,
+      "s4": 112,
+      "s5": 88
+    },
+    "l1_plus_non_arith_images": 368,
+    "primed_vs_unprimed_images": {
+      "s3_primed_S=1": 709,
+      "s3_primed_S>=2": 280,
+      "s3_unprimed_S>=2": 168,
+      "s4_primed_S=1": 126,
+      "s4_primed_S>=2": 294,
+      "s4_unprimed_S>=2": 308
+    },
+    "multi_stripe_images": {
+      "s3": 448,
+      "s4": 602,
+      "s5": 732
+    },
+    "max_stripes": 8,
+    "dct_q_images": {
+      "off": 1262,
+      "0.5": 28,
+      "1": 84,
+      "5": 84,
+      "10": 726,
+      "12.5": 28,
+      "20": 84,
+      "25": 14,
+      "30": 1354,
+      "35": 112,
+      "40": 275,
+      "45": 307,
+      "50": 936,
+      "55": 28,
+      "60": 280,
+      "65": 214,
+      "70": 894,
+      "75": 586,
+      "80": 140,
+      "85": 921,
+      "90": 84,
+      "100": 28
+    },
+    "srgb_vs_linear_images": {
+      "linear": 3133,
+      "srgb": 5336
+    },
+    "alpha_images": {
+      "rgb": 5396,
+      "rgba": 3073
+    },
+    "deblock_images": {
+      "0": 4801,
+      "1": 3668
+    },
+    "deblock_files": {
+      "0": 1382,
+      "1": 1082
+    },
+    "deblock_files_by_block_size": {
+      "4x4": {
+        "0": 133,
+        "1": 43
+      },
+      "5x4": {
+        "0": 133,
+        "1": 43
+      },
+      "5x5": {
+        "0": 133,
+        "1": 43
+      },
+      "6x5": {
+        "0": 133,
+        "1": 43
+      },
+      "6x6": {
+        "0": 85,
+        "1": 91
+      },
+      "8x5": {
+        "0": 85,
+        "1": 91
+      },
+      "8x6": {
+        "0": 85,
+        "1": 91
+      },
+      "10x5": {
+        "0": 85,
+        "1": 91
+      },
+      "10x6": {
+        "0": 85,
+        "1": 91
+      },
+      "8x8": {
+        "0": 85,
+        "1": 91
+      },
+      "10x8": {
+        "0": 85,
+        "1": 91
+      },
+      "10x10": {
+        "0": 85,
+        "1": 91
+      },
+      "12x10": {
+        "0": 85,
+        "1": 91
+      },
+      "12x12": {
+        "0": 85,
+        "1": 91
+      }
+    },
+    "texture_type_files": {
+      "2d": 2184,
+      "array_2": 112,
+      "array_3": 56,
+      "cubemap": 112
+    },
+    "mipmapped_files": 630,
+    "odd_dimension_files": 1182,
+    "astc_block_diversity": {
+      "total_blocks": 511215,
+      "void_extent": 50409,
+      "partitions": {
+        "1": 292144,
+        "2": 151466,
+        "3": 17196
+      },
+      "dual_plane_ccs": {
+        "0": 47030,
+        "1": 45859,
+        "2": 15189,
+        "3": 18327
+      },
+      "cems": {
+        "0": 3753,
+        "4": 4666,
+        "6": 32905,
+        "8": 233009,
+        "9": 25344,
+        "10": 44176,
+        "12": 101343,
+        "13": 15610
+      }
+    }
+  }
+}
