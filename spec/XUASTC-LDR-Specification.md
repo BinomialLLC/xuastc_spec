@@ -67,7 +67,7 @@ This combination of pervasive universal hardware support, extreme scalability, e
   * 4x4, 5x4, 5x5, 6x5, 6x6, 8x5, 8x6, 10x5, 10x6, 8x8, 10x8, 10x10, 12x10, 12x12
 * Lossless or lossy supercompression of near-full ASTC LDR. Supports 13,659 total ASTC LDR mode configurations at the largest (12x12) block size.
 * Extreme scalability: ~.25 bits/pixel (12x12, full arithmetic coding profile, weight grid DCT, LRDO) up to ~5.7 bits/pixel (4x4, no DCT, lossless supercompression of the XUASTC LDR data).
-* Rapid transcoding directly to ASTC LDR, and to full-featured BC7 using [bounded time O(1) analytical encoding techniques](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders).
+* Rapid transcoding directly to ASTC LDR, and to full-featured BC7 using [bounded time O(1) analytical encoding techniques](https://github.com/BinomialLLC/basis_universal/wiki/Low-Level-Block-Encoders-and-Transcoders).
 * Three profiles:
   * Full Zstd: Fastest, lowest compression, simplest decoding
   * Full arithmetic: Slowest, highest compression, lowest per-mipmap level header overhead
