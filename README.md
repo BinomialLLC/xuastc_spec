@@ -2,9 +2,11 @@
 
 A self-contained, public-ready specification and conformance test corpus for building and verifying independent, clean-room **XUASTC LDR** (4×4 through 12×12) `.ktx2` decoders.
 
+> **Official Implementation:** Looking for the full encoder, C++ / Rust / C# / WebAssembly / Python transcoders, CLI tools, or documentation? Visit the main **[Basis Universal v3.0 repository](https://github.com/BinomialLLC/basis_universal)** ([Wiki](https://github.com/BinomialLLC/basis_universal/wiki) · [XUASTC LDR Overview](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR) · [Live WebGL Demos](https://binomial.biz/)).
+
 - **Zero decoder/encoder source code** — pure normative specifications, conformance test vectors, reference outputs, and a zero-dependency Python 3 verifier.
 - **Clean, public-safe corpus** — **64 positive `.ktx2` conformance cases** (`267/267` bitstream & container coverage buckets: 28 natural-image Kodak cases `01`–`28` encoded strictly from the [Kodak Lossless True Color Image Suite](https://r0k.us/graphics/kodak/) `kodim01.png`–`kodim24.png`, 5 tiny programmatic synthetic bringup patterns `29`–`33`, 10 targeted container/codec edge-case tests `34`–`43`, and 21 targeted coverage-gap vectors `44`–`64`), **40 negative must-reject `.ktx2` files** (`corpus/invalid/inv_01`–`inv_40`), **18 standalone physical `.astc` unit vectors** (`corpus/astc_unit/`), a **2,464-file synthetic stress corpus** (`corpus/synthetic_stress/`, 8,469 images), and an optional **10,000-file sharded extended stress corpus** (`corpus/extended_stress/`, 23,186 images).
-- **Cross-checked reference outputs** — every `.astc`, `*_rgba.png`, and `*_deblock.png` reference file has been verified bit-for-bit identical across our C++, Rust, and C# reference decoders (plus independent clean-room decoders).
+- **Cross-checked reference outputs** — every `.astc`, `*_rgba.png`, and `*_deblock.png` reference file has been verified bit-for-bit identical across the official [Basis Universal](https://github.com/BinomialLLC/basis_universal) C++, Rust, and C# reference decoders (plus independent clean-room decoders).
 
 ---
 
